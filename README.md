@@ -1,6 +1,6 @@
 # SOC Practice Cases
 
-![Cases](https://img.shields.io/badge/cases-4-e94560)
+![Cases](https://img.shields.io/badge/cases-5-e94560)
 ![SIEM](https://img.shields.io/badge/SIEM-Wazuh%204.14-blue)
 ![IDS](https://img.shields.io/badge/IDS-Suricata-red)
 ![EDR](https://img.shields.io/badge/EDR-Velociraptor-green)
