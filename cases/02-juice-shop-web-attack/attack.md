@@ -2,7 +2,7 @@
 
 # Attack Scenario
 
-## Phase 1 — Reconnaissance
+## Phase 1. Reconnaissance
 
 ```bash
 # 1. Host discovery (ICMP)
@@ -18,7 +18,7 @@ curl -sI  http://192.168.100.24/            # Server: nginx/1.28.3 (Ubuntu)
 curl -s   http://192.168.100.24/robots.txt  # Disallow: /ftp   <-- attacker's gift
 ```
 
-## Phase 2 — Exploitation
+## Phase 2. Exploitation
 
 ```bash
 # 4. Path traversal into the "hidden" directory (challenge: Confidential Document)

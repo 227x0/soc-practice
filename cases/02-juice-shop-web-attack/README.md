@@ -1,6 +1,6 @@
 > **Note:** This is an educational home-lab case. All addresses, accounts, and tokens are fictional and used only in an isolated environment.
 
-# Case 02 — Juice Shop Web Attack: Recon → Path Traversal → SQLi → Data Exfiltration
+# Case 02. Juice Shop Web Attack: Recon → Path Traversal → SQLi → Data Exfiltration
 
 Full-cycle home-lab incident: attacker (Kali) → target (Ubuntu Server + OWASP Juice Shop) → detection (Wazuh + Suricata) → L1 triage → L2 escalation.
 

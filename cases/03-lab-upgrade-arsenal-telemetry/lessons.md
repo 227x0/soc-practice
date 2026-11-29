@@ -1,4 +1,4 @@
-# Lessons Learned — SOC-2026-003
+# Lessons Learned: SOC-2026-003
 
 - **Audit the stock ruleset before writing custom rules.** The "we have no SQLi detection" roadmap item was half-wrong: Wazuh ships rule 31164 for exactly that. The actual gap was *severity*, not coverage. Detection engineering starts with knowing what you already have. Run `wazuh-logtest` on representative attack lines before opening a text editor.
 

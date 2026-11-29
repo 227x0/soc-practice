@@ -26,7 +26,7 @@ Every one of these now lands in `/var/log/audit/audit.log` and ships to the SIEM
 | `lab_ssh_keys` | planted authorized_keys: persistence |
 | `lab_webroot` | dropped webshells |
 
-## Wazuh agent — shipping audit.log
+## Wazuh agent: shipping audit.log
 
 Added to `/var/ossec/etc/ossec.conf`:
 

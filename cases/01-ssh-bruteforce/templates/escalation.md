@@ -5,7 +5,7 @@
 Rule: <WAZUH_RULE_ID> "<WAZUH_RULE_DESCRIPTION>" (L<RULE_LEVEL>)
 Time: <UTC_TIMESTAMP>
 Target: host <TARGET_HOST> / account "<ACCOUNT>"
-Source: <SRC_IP> (<internal|external> — verify ownership in CMDB)
+Source: <SRC_IP> (<internal|external>, verify ownership in CMDB)
 Evidence: <N> failed logins in <TIME_WINDOW>, then PAM/session opened
 Context: <no prior alerts / prior alerts / known authorized scanner>
 Requested:

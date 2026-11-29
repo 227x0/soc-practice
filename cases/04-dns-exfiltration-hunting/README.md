@@ -1,10 +1,10 @@
 > [!NOTE]
-> Case complete. Escalation/full-report templates intentionally left as skeletons —
+> Case complete. Escalation/full-report templates intentionally left as skeletons:
 > this case demonstrates detection and triage; worked ticket examples live in cases 01–02.
 > Educational home-lab case. All addresses, accounts and passwords are fictional
 > and used only in an isolated environment.
 
-# SOC Practice #04 — DNS Exfiltration: From Attack to L1 Escalation
+# SOC Practice #04. DNS Exfiltration: From Attack to L1 Escalation
 
 Hands-on case from a home lab. Full cycle: **attacker (Kali) → receiving "C2" host (u3) →
 detection (Wazuh archives + Suricata) → L1 triage → L2 escalation**.
@@ -25,15 +25,15 @@ detection (Wazuh archives + Suricata) → L1 triage → L2 escalation**.
 
 Between 00:04:34–00:04:36 local (CET, UTC+1), host `192.168.100.20` sent 12–13 DNS
 requests to `192.168.100.24:53` for the domain `exfil.lab`, with suspicious
-subdomains in the requests. The subdomains carried parts of base64-encoded data —
+subdomains in the requests. The subdomains carried parts of base64-encoded data:
 chunks of a file, ~50 characters each, numbered 0–12: e.g.
 `0.o8h0ozjefad7nfwtjnomoaaq5xjx6ixlnun8jt8tnnxryoyc2x.exfil.lab`.
 
 No alerts fired for this time window. The activity was found manually in
-`wazuh-archives-*` via basic log monitoring — two independent sources saw it:
+`wazuh-archives-*` via basic log monitoring, and two independent sources saw it:
 the dnsmasq query log on the receiving host and Suricata DNS telemetry.
 
-**Verdict: true positive, P2** — data exfiltration over DNS is confirmed.
+**Verdict: true positive, P2**. Data exfiltration over DNS is confirmed.
 Recommended: hand to L2 to investigate the scope and decode the subdomain contents
 (trivial, as the data is only encoded, not encrypted).
 
@@ -59,8 +59,8 @@ graph LR
 | SIEM | u1 | `192.168.100.22` | Wazuh 4.14 single-node (Docker), Suricata 8.x on u3 |
 
 Note: in this lab simulation the receiving side sits in the same network. In a
-real scenario the chunks fly to the attacker's authoritative nameserver — the one
-published in the domain's NS record — reached through the victim's own resolvers.
+real scenario the chunks fly to the attacker's authoritative nameserver (the one
+published in the domain's NS record), reached through the victim's own resolvers.
 
 ## Case modules
 
@@ -76,5 +76,5 @@ published in the domain's NS record — reached through the victim's own resolve
 
 ## Quick verdict
 
-**True positive, P2 — confirmed DNS-based data exfiltration: a file left the
+**True positive, P2: confirmed DNS-based data exfiltration. A file left the
 `192.168.100.20` host encoded into DNS queries, and no alert fired.**

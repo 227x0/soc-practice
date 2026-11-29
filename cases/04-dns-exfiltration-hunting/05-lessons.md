@@ -6,7 +6,7 @@
   long, unreadable, sequentially numbered subdomains to one domain is a script,
   not a user. Both telemetry sources told the same story from different angles.
 - **13 chunks became 39 log events.** Every query produces a request, a
-  response, and a resolver log line — 13 × 3 = 39. When correlating counts,
+  response, and a resolver log line: 13 × 3 = 39. When correlating counts,
   always know how many artifacts each action generates per source.
 - **Explaining suspicion is a skill.** "Suspicious" must be decomposable:
   volume per second, label entropy, domain novelty, sequential numbering,

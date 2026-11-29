@@ -1,6 +1,6 @@
 > **Note:** This is an educational home-lab case. All addresses, accounts, and passwords are fictional and used only in an isolated environment.
 
-# Case 03 — Lab Upgrade: Arsenal & Telemetry
+# Case 03. Lab Upgrade: Arsenal & Telemetry
 
 This one isn't an attack case. It's an infrastructure case: one maintenance window upgrades all three lab roles. The attacker gets a modern offensive toolchain, the victim gets syscall-level telemetry it never had, and the SIEM gets a tested detection-engineering package. Every future case (SOC-2026-004+) builds on this baseline.
 

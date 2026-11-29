@@ -1,7 +1,7 @@
 > [!NOTE]
 > This is an educational home-lab case. All addresses, accounts, and passwords are fictional and used only in an isolated environment.
 
-# SOC Practice #1 — SSH Brute-Force: From Attack to L1 Escalation
+# SOC Practice #1. SSH Brute-Force: From Attack to L1 Escalation
 
 Hands-on case from a home lab. Full cycle: **attacker (Kali) → target (Ubuntu Server) → detection (Wazuh SIEM) → L1 triage → L2 escalation**.
 
@@ -63,7 +63,7 @@ The password `u3:1` is in the wordlist, so the attack succeeds on one of the las
 
 The agent on `u3` forwards events to the SIEM. During the attack Wazuh reported **40 total alerts**, including **37 authentication failures** and **1 authentication success**:
 
-![Wazuh dashboard — 40 total alerts, 37 auth failures, 1 success](iocs/screenshots/wazuh-dashboard.png)
+![Wazuh dashboard: 40 total alerts, 37 auth failures, 1 success](iocs/screenshots/wazuh-dashboard.png)
 
 The full attack window in the exported event log is **~12 seconds** in Wazuh UI time (`19:48:24` → `19:48:36`; the SIEM dashboard runs at local time, UTC+1). Hydra was executed more than once during the session: the Wazuh export above is run 1, and [`iocs/auth.log.fragment`](iocs/auth.log.fragment) captures run 2 as seen on the host itself (UTC, `18:48:48` to `18:49:01`; note the success at `18:48:59` from port `32778`, the source port quoted in the IOC table). Both runs show the same pattern. The fragment is kept next to the export because it shows the ground truth the agent shipped from.
 

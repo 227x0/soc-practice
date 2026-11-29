@@ -14,7 +14,7 @@ L1 never touches the target host. The job is to confirm the incident within 10â€
 ## L1 checklist
 
 - [ ] Confirm the multi-stage kill-chain from one source IP.
-- [ ] Read Suricata alerts carefully â€” distinguish probes from successful exploitation.
+- [ ] Read Suricata alerts carefully: distinguish probes from successful exploitation.
 - [ ] Check source IP ownership in CMDB / authorized-scanner lists.
 - [ ] Correlate Wazuh, Suricata, and application logs.
 - [ ] Identify visibility gaps and explicitly document them.

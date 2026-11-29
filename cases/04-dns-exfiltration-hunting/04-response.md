@@ -2,7 +2,7 @@
 
 # Response & Hardening
 
-Suspicious domain **exfil.lab** — pattern consistent with DNS tunneling.
+Suspicious domain **exfil.lab**: pattern consistent with DNS tunneling.
 
 ## Immediate containment
 
@@ -22,7 +22,7 @@ block outbound 53/udp from hosts, except allowed company internal resolvers.
 - **Architecture:** block direct outbound 53/udp that bypasses the corporate
   resolver; implement RPZ (Response Policy Zone) / sinkhole for suspicious
   domains; restrict length and frequency of non-standard DNS queries.
-- **Detection:** add a Wazuh/SIEM rule for anomalous DNS traffic — excessively
+- **Detection:** add a Wazuh/SIEM rule for anomalous DNS traffic: excessively
   long labels/subdomains, bursts of queries to a single domain in a short
   window, high REFUSED/NXDOMAIN ratio, high domain-name entropy.
 
