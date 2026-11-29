@@ -6,10 +6,10 @@
 > expendable environment. Nothing here touches production systems.
 
 > [!IMPORTANT]
-> **Status: 🟡 LIVE — the honeypot is up, waiting for the first intrusion.**
-> This page documents the setup and detection engineering now; the attack
-> timeline, IOCs and lessons get filled in as bots arrive. Watch the repo
-> to catch the updates.
+> **Status: 🔴 COMPROMISED — first bot arrived 3 h 28 min after arming.**
+> Two botnets within 18 seconds, full payload deployment captured command-by-command.
+> See [01-attack.md](01-attack.md) for the complete timeline and IOCs.
+> The box stays live for continued observation.
 
 A $4/month VPS with `root` / `123` exposed to the internet, wired into my home
 SOC lab. When a bot brute-forces its way in, every command it runs lands in
@@ -75,19 +75,20 @@ Two Wazuh gotchas burned into this setup (kept here for anyone repeating it):
 
 ## What happens next
 
-1. ⏳ Wait for the first bot (internet-wide SSH scanning finds `root/123`
-   fast; the timing itself is a data point)
-2. Capture the full session timeline from auditd + journald
-3. Identify the payload (miner? botnet client? scanner node?) and its IOCs
-4. Watch rule 100301 fire when the payload spins up
-5. Write the attack/triage/lessons files, rebuild the VPS from the panel
+1. ✅ First bot: **3 h 28 min** after arming (two botnets, 18 s apart)
+2. ✅ Full timeline captured from auditd + journald — [01-attack.md](01-attack.md)
+3. ✅ Payload identified: UPX-packed cryptomining botnet client (Kinsing-family
+   pattern: kills Alibaba/Tencent cloud agents, renames wget/curl, rc.d persistence)
+4. ⏳ Rule 100301 (CPU) armed and waiting — the miner is dormant while its C2
+   (`185.100.84.54:1527`) is unreachable
+5. ⏳ Lessons file + VPS rebuild after the observation window
 
 ## Files
 
 | File | Content |
 |---|---|
 | `README.md` | this page — concept, architecture, detection |
-| `01-attack.md` | *pending — the bot's timeline, filled after first intrusion* |
+| `01-attack.md` | ✅ the bot's timeline: 3 s deployment, cloud-agent kill list, turf war, IOCs |
 | `02-detection.md` | *pending — alert walkthrough with evidence* |
 | `03-lessons.md` | *pending — numbers: time-to-compromise, commands observed, IOCs* |
 
