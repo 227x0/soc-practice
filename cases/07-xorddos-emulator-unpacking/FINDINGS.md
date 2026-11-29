@@ -46,8 +46,10 @@ Raw chronological notes from the analysis. Claims are labeled:
   and mips return x86-32 binaries. Real builds: two x86-32 versions +
   one aarch64. **[bin]**
 - Honeypot's `vynhnctmmd` (03b8fa3c...) differs from the current server
-  build (4b731cca... = the dropped `libudev.so`): operator updated the
-  build within ~24 h of the infection. **[bin]**
+  build (4b731cca... = the dropped `libudev.so`). Two different builds
+  from one URL mean active maintenance; **when** each build was compiled
+  cannot be proven from the files alone, so "rebuilt within ~24 h of the
+  infection" is **[hypothesis]**, not **[bin]**.
 - Full cron string: `sed -i '/\/etc\/cron.hourly\/gcc.sh/d' /etc/crontab
   && echo '*/3 * * * * root /etc/cron.hourly/gcc.sh' >> /etc/crontab` , 
   idempotent self-persistence every 3 minutes. **[bin]+[log]**
@@ -96,8 +98,9 @@ loads in Ghidra via phdrs.
 - Tags `[TEXTENC_BEGIN]`/`[TEXTENC_END]`, prefix `textenc:v1:`, Base64
 - Block: 16-byte salt + AES-GCM (12-byte nonce, ciphertext, 16-byte tag)
 - KDF: PBKDF2-SHA256, 600,000 iterations, 32-byte key
-- Password recovered from the binary (44 chars). **Withheld** pending
-  disclosure decisions; unverified (no live ciphertext available).
+- Password candidate recovered from the binary (44 chars). **Withheld**
+  pending disclosure decisions; **unverified** (no live ciphertext
+  available to test it against). Scheme mapped != crypto solved.
 - Embedded error string: "Invalid ciphertext format: expected
   textenc:v1:; generate the TXT content with the encryption program
   first": the operator has a dedicated config-encryption tool. **[bin]**
@@ -118,7 +121,8 @@ loads in Ghidra via phdrs.
   binary as a file. The old "OEP" heuristic value is retracted.
 - Executable segment of the outer host is mostly unpopulated in the image
   (about 4 KB of real code near 0x629001): the native host body is not
-  fully recovered from this run.
+  fully recovered from this run. So the dump is the unpacked **Go engine**
+  in full, but only a fragment of the native XorDDoS body.
 
 ## v6: instrumented run (full syscall logging)
 
@@ -145,4 +149,4 @@ loader: open("/proc/self/exe")   <- string present in loader body
 2. Live config decryption (waiting for a dead drop to go live)
 3. i386 third build and aarch64 build: collected, not analyzed
 4. Native-side reader of RTDN/RTDS shared memory
-5. Disclosure path for the config password (CERT first)
+5. Disclosure path for the config password candidate (CERT first)
