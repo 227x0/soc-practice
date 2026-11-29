@@ -1,18 +1,18 @@
-# SOC Practice #06 — Honeypot: what a bot does to a weak-password VPS (LIVE)
+# SOC Practice #06. Honeypot: what a bot does to a weak-password VPS (LIVE)
 
 > [!NOTE]
-> Educational project on a disposable VPS. The weak password is intentional —
+> Educational project on a disposable VPS. The weak password is intentional:
 > the whole point is to observe real automated attacks in a controlled,
 > expendable environment. Nothing here touches production systems.
 
 > [!IMPORTANT]
-> **Status: ✅ COMPLETE — compromised 3 h 28 min after arming, evidence captured, VPS rebuilt.**
+> **Status: ✅ COMPLETE. Compromised 3 h 28 min after arming, evidence captured, VPS rebuilt.**
 > Two botnets within 18 seconds, full payload deployment captured command-by-command,
 > payload attributed to the Kinsing/H2Miner cryptojacking botnet.
 
 A $4/month VPS with `root` / `123` exposed to the internet, wired into my home
 SOC lab. When a bot brute-forces its way in, every command it runs lands in
-Wazuh in near real time — and my phone buzzes.
+Wazuh in near real time, and my phone buzzes.
 
 ## Why
 
@@ -38,7 +38,7 @@ flowchart LR
 Design decisions worth noting:
 
 - **WireGuard, not port forwarding.** The VPS agent reaches the Wazuh manager
-  through a tunnel that the home side initiates *outbound* — no ports opened on
+  through a tunnel that the home side initiates *outbound*: no ports opened on
   the home router. On the home side, iptables on the tunnel interface allows
   only 1514/1515 (agent traffic) and drops everything else: a compromised
   honeypot must not become a bridge into the lab.
@@ -58,14 +58,14 @@ Two custom Wazuh rules do the alerting (in `local_rules.xml`):
 | Rule | Level | Fires when |
 |---|---|---|
 | **100300** | 12 | SSH login success on the honeypot from any IP that is not mine (`if_sid 5715` + `srcip negate`) |
-| **100301** | 12 | CPU busy ≥ 70% (a systemd timer on the VPS logs `CPU_ALERT` to journald, 10-min cooldown) — the classic cryptominer signature |
+| **100301** | 12 | CPU busy ≥ 70% (a systemd timer on the VPS logs `CPU_ALERT` to journald, 10-min cooldown), the classic cryptominer signature |
 
 A small zero-dependency Python service on the SIEM host polls the indexer for
 these two rule IDs and pushes new hits to Telegram.
 
 Two Wazuh gotchas burned into this setup (kept here for anyone repeating it):
 
-1. `srcip` is a **static field** — `<field name="srcip" negate="yes">` fails
+1. `srcip` is a **static field**: `<field name="srcip" negate="yes">` fails
    with *"Field 'srcip' is static"* and takes down the whole ruleset. Use
    `<srcip negate="yes">…</srcip>`.
 2. Filtering a rule by agent: `<field name="agent.name">` **silently never
@@ -75,11 +75,11 @@ Two Wazuh gotchas burned into this setup (kept here for anyone repeating it):
 ## What happens next
 
 1. ✅ First bot: **3 h 28 min** after arming (two botnets, 18 s apart)
-2. ✅ Full timeline captured from auditd + journald — [01-attack.md](01-attack.md)
+2. ✅ Full timeline captured from auditd + journald: [01-attack.md](01-attack.md)
 3. ✅ Payload identified: UPX-packed cryptomining botnet client (Kinsing-family
    pattern: kills Alibaba/Tencent cloud agents, renames wget/curl, rc.d persistence)
-4. ✅ CPU rule stayed silent — correct: the miner never started (C2 dead)
-5. ✅ Lessons written, VPS rebuilt — observation cut short on purpose:
+4. ✅ CPU rule stayed silent, which is correct: the miner never started (C2 dead)
+5. ✅ Lessons written, VPS rebuilt. Observation cut short on purpose:
    a live botnet node attacking third parties from my rented IP is where
    the fun ends and abuse complaints begin
 
@@ -87,13 +87,13 @@ Two Wazuh gotchas burned into this setup (kept here for anyone repeating it):
 
 | File | Content |
 |---|---|
-| `README.md` | this page — concept, architecture, detection |
+| `README.md` | this page: concept, architecture, detection |
 | `01-attack.md` | ✅ the bot's timeline: 3 s deployment, cloud-agent kill list, turf war, IOCs |
 | `02-malware-analysis.md` | ✅ payload dissection + attribution: Kinsing/H2Miner cryptojacking botnet |
-| `EVIDENCE.md` + `case06-evidence.zip` | ✅ full evidence package (live samples, password `infected`) — for researchers |
+| `EVIDENCE.md` + `case06-evidence.zip` | ✅ full evidence package (live samples, password `infected`) for researchers |
 | `03-lessons.md` | ✅ the numbers, what worked, what I'd do differently, v2 plans |
 
 ---
 
-*Part of [soc-practice](https://github.com/227x0/soc-practice) — SOC cases from
+*Part of [soc-practice](https://github.com/227x0/soc-practice): SOC cases from
 a home lab. Infrastructure details: [soc-lab](https://github.com/227x0/soc-lab).*

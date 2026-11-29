@@ -1,4 +1,4 @@
-# 03 — Lessons: the numbers and what they mean
+# 03. Lessons: the numbers and what they mean
 
 ## The numbers
 
@@ -10,7 +10,7 @@
 | Payload deployment time | ~3 seconds (fully scripted) |
 | Commands recorded by auditd during the bot session | 655 execve events |
 | Time from bot login to Telegram alert on my phone | < 60 s (rule 100300) |
-| Miner activity during 2 h observation | none — C2 dead, bot dormant |
+| Miner activity during 2 h observation | none (C2 dead, bot dormant) |
 | Cost of the whole experiment | 4 EUR + one evening |
 
 ## What this proves (for anyone who still doubts)
@@ -19,14 +19,14 @@
    "targeted" this box. It was found by routine scanning within hours, exactly
    like every forgotten VPS, NAS and router out there.
 2. **Password `123` didn't even need brute force.** The first login attempt
-   from the first bot succeeded. There was no failed-attempt storm before it —
+   from the first bot succeeded. There was no failed-attempt storm before it:
    `123` is high enough in the dictionaries that the first try wins.
 3. **The bot ecosystem is industrial.** Environment check, cloud-agent kill
-   list, multi-arch payload, competitor eviction, persistence — three seconds
+   list, multi-arch payload, competitor eviction, persistence: three seconds
    of work, zero human involvement. These are assembly lines, not hackers
    in hoodies.
 4. **Infected servers fight each other.** Renamed wget/curl, evicted cron
-   jobs, three `shutdown` attempts — the box changed hands in a turf war I
+   jobs, three `shutdown` attempts: the box changed hands in a turf war I
    wasn't even part of.
 
 ## What worked in the detection setup
@@ -45,7 +45,7 @@
 
 - **Egress filtering on the honeypot itself.** The bot's payload download
   and C2 beacon both went out freely. An outbound allowlist would have
-  neutered the implant while still recording the attempt — and would have
+  neutered the implant while still recording the attempt, and would have
   removed the risk of the box attacking third parties from my rented IP.
   That's the main reason I shut the experiment down instead of waiting
   for the C2 to come alive.
