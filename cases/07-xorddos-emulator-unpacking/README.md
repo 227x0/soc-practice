@@ -196,7 +196,7 @@ took apart `textcrypto` statically and returned the full scheme:
   conversation with a CERT first, not in a blog post
 
 One honesty note: the password candidate has **not been verified against
-real ciphertext** — no live encrypted config has been observed to test it
+real ciphertext**: no live encrypted config has been observed to test it
 on. The scheme is fully mapped; "the crypto is solved" would overstate it
 until a real config actually decrypts.
 
@@ -262,14 +262,14 @@ executed through the memfd. I ran `readelf` on my "memory dump" and it
 parsed as a perfect ELF: 8 program headers, valid segments.
 
 But honesty cuts here too, in both directions. The file image gives me the
-**inner Go binary intact** — everything in the sections above stands. The
+**inner Go binary intact**: everything in the sections above stands. The
 **outer native host is only partially recovered**: its executable segment
 is mostly unpopulated, about 4 KB of real code in a 99 KB region. So "the
 dump is the unpacked XorDDoS" is true for the Go engine and not yet true
 for the native body. That part is still inside the matryoshka.
 
 Two analysts, one human-directed pipeline. Several conclusions did not
-survive being attacked by the other side — and those corrections are the
+survive being attacked by the other side. Those corrections are the
 most valuable part of this article, so they stay visible.
 
 ## The loader's last trick
@@ -303,7 +303,7 @@ What I can say with evidence:
   ahead, multiple builds served from the same URL, a dedicated
   config-encryption tool, a current-year Go toolchain. Whether the newer
   build was compiled *after* my honeypot was hit is unprovable from the
-  files alone — I flagged it as a hypothesis, not a fact.
+  files alone, so I flagged it as a hypothesis, not a fact.
 - The operators are, with high likelihood, Chinese-speaking: the kill
   list targets Alibaba and Tencent cloud agents, the embedded DNS list
   includes China's 114.114.114.114, and Talos reached the same

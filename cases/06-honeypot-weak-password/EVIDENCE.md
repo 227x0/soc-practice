@@ -22,8 +22,8 @@
 | `wget_renamed.bin` / `curl_renamed.bin` | The host's own wget/curl, renamed by the bot to block competing botnets |
 | `initd_vynhnctmmd.txt` | Persistence init script (S90 links in all runlevels) |
 | `audit_full.log` | Complete auditd log: the bot's session recorded syscall-by-syscall |
-| `journal_since_armed.log` | journald from honeypot arming to evidence capture |
-| `root_bash_history.txt` | Root history with the bot's three `shutdown -h now` attempts |
+| `journal_since_armed.log` | journald from VPS first boot (21:40) to evidence capture (~01:43) |
+| `root_bash_history.txt` | Root history: three `shutdown -h now` lines, no timestamps, no matching execution in auditd. Origin unknown, not attributable to the bot |
 | `live_state.txt` | Live snapshot at capture: sockets, process tree, interfaces, rc links |
 
 ## Chain of custody
@@ -36,7 +36,7 @@ destroyed after capture.
 ## For researchers
 
 If you're tracking this XorDDoS deployment wave and want the samples or the
-raw logs, open an issue in this repository, happy to share. The C2s observed
-(`185.100.84.54:1527`, `141.98.10.189:1527`) were unreachable at capture time;
+raw logs, open an issue in this repository, happy to share. The only C2 observed
+in the captured state (`141.98.10.192:1527`) was unreachable at capture time;
 if you see this implant calling home successfully anywhere, I'd genuinely like
 to hear what it does next.

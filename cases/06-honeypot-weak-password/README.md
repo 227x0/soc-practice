@@ -74,7 +74,7 @@ Two Wazuh gotchas burned into this setup (kept here for anyone repeating it):
 
 ## What happens next
 
-1. ✅ First bot: **3 h 28 min** after arming (two bots, 18 s apart — the
+1. ✅ First bot: **3 h 28 min** after arming (two bots, 18 s apart, the
    second deployed the payload; the first disconnected immediately and its
    family is unknown)
 2. ✅ Full timeline captured from auditd + journald: [01-attack.md](01-attack.md)

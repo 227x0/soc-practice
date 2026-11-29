@@ -20,9 +20,9 @@
 
 1. **A weak password on the internet is not a risk, it's a timer.** Nobody
    "targeted" this box. It was found by routine scanning within a minute of
-   first boot — before the honeypot was even armed — and compromised within
+   first boot, before the honeypot was even armed, and compromised within
    hours, exactly like every forgotten VPS, NAS and router out there.
-2. **There was no brute-force storm — a short dictionary run was enough.**
+2. **There was no brute-force storm: a short dictionary run was enough.**
    Bot #1 tried five passwords over ten minutes and got in. `123` sits high
    enough in the dictionaries that it falls in the first handful of tries.
    The first version of this file claimed the password worked on the first
@@ -76,5 +76,5 @@
 "I put a weak-password VPS on the internet, it was found by scanners within
 a minute and compromised in 3.5 hours by an XorDDoS bot, my lab recorded
 every command it ran, and I published the timeline, the malware analysis
-and the samples — including the corrections where my first conclusions
+and the samples, including the corrections where my first conclusions
 didn't survive verification."
