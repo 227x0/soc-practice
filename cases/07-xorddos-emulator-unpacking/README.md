@@ -7,7 +7,7 @@
 At 01:28 UTC on November 29th, my phone buzzed. A stranger had just logged
 into my honeypot as root. Password: 123. I wrote about the catch in
 [case 06](https://github.com/227x0/soc-practice/tree/master/cases/06-honeypot-weak-password):
-two botnets within 18 seconds, a full payload deployment in three seconds,
+two bots within 18 seconds, a full payload deployment in three seconds,
 every command recorded by auditd. That story ended with a packed binary on
 my desk and a simple plan: unpack it, see what's inside, write it up.
 
@@ -180,7 +180,7 @@ my honeypot. The "Hello World" pages mean the operation is idling, or that
 it serves real configuration selectively, by IP or User-Agent. I can't
 tell which, and I say so rather than guess.
 
-## The crypto, fully reversed
+## The crypto scheme, mapped
 
 The second AI working with me on this investigation, acting as a reviewer,
 took apart `textcrypto` statically and returned the full scheme:
@@ -190,10 +190,15 @@ took apart `textcrypto` statically and returned the full scheme:
 - Inside: a 16-byte salt, then AES-GCM: 12-byte nonce, ciphertext,
   16-byte tag
 - The key comes from PBKDF2-SHA256, 600,000 iterations
-- The password is embedded in the binary. I have it. I'm not publishing it
-  yet, because it can decrypt live operator configs, and that capability
-  belongs in a disclosure conversation with a CERT first, not in a blog
-  post
+- A 44-character password candidate is embedded in the binary and was
+  recovered. I'm not publishing it yet: if it is correct, it can decrypt
+  live operator configs, and that capability belongs in a disclosure
+  conversation with a CERT first, not in a blog post
+
+One honesty note: the password candidate has **not been verified against
+real ciphertext** — no live encrypted config has been observed to test it
+on. The scheme is fully mapped; "the crypto is solved" would overstate it
+until a real config actually decrypts.
 
 One embedded error string gave the game away about the operator's tooling:
 *"Invalid ciphertext format: expected textenc:v1:; generate the TXT
@@ -252,15 +257,20 @@ EDX. Wrong register, wrong mappings, silently.
 The fix taught me the deepest lesson of the whole exercise. With the ABI
 corrected, the emulation produced the identical memory image. Why? Because
 the file the stub writes into the memfd is not a memory layout at all. It
-is the **unpacked binary as a file**, byte for byte, ready to be executed
-through the memfd. I ran `readelf` on my "memory dump" and it parsed as a
-perfect ELF: 8 program headers, valid segments, entry point intact. My
-dump wasn't a photograph of memory. It was the unpacked XorDDoS binary
-itself, gift-wrapped by the malware's own stub and handed to me.
+is the **unpacked payload as a file image**, byte for byte, ready to be
+executed through the memfd. I ran `readelf` on my "memory dump" and it
+parsed as a perfect ELF: 8 program headers, valid segments.
 
-Two analysts, one human-directed pipeline, and every major conclusion in
-this article survived being attacked by the other side. The ones that
-didn't survive got corrected in public.
+But honesty cuts here too, in both directions. The file image gives me the
+**inner Go binary intact** — everything in the sections above stands. The
+**outer native host is only partially recovered**: its executable segment
+is mostly unpopulated, about 4 KB of real code in a 99 KB region. So "the
+dump is the unpacked XorDDoS" is true for the Go engine and not yet true
+for the native body. That part is still inside the matryoshka.
+
+Two analysts, one human-directed pipeline. Several conclusions did not
+survive being attacked by the other side — and those corrections are the
+most valuable part of this article, so they stay visible.
 
 ## The loader's last trick
 
@@ -290,8 +300,10 @@ What I can say with evidence:
 - The Go platform fetches encrypted configuration from dead drops on
   legitimate services, and its updater can deliver arbitrary modules.
 - The operation is professionally run: infrastructure staged a month
-  ahead, builds updated within 24 hours of infecting my honeypot, a
-  dedicated config-encryption tool, a current-year Go toolchain.
+  ahead, multiple builds served from the same URL, a dedicated
+  config-encryption tool, a current-year Go toolchain. Whether the newer
+  build was compiled *after* my honeypot was hit is unprovable from the
+  files alone — I flagged it as a hypothesis, not a fact.
 - The operators are, with high likelihood, Chinese-speaking: the kill
   list targets Alibaba and Tencent cloud agents, the embedded DNS list
   includes China's 114.114.114.114, and Talos reached the same
@@ -299,10 +311,12 @@ What I can say with evidence:
 
 What remains open, honestly labeled:
 
-- The main native payload, still inside the matryoshka
+- The native host body (only ~4 KB recovered) and the main native
+  payload, still inside the matryoshka
 - Live config decryption, waiting for the operator to light up a dead
   drop (I'm building a monitor that will tell me the day the "Hello
   World" changes)
+- Verification of the recovered password candidate against real ciphertext
 - The i386 and aarch64 build variants, collected but not yet analyzed
 - The reading side of the shared-memory bridge
 
@@ -344,6 +358,6 @@ take any.
 
 *The catch is in [case 06](https://github.com/227x0/soc-practice/tree/master/cases/06-honeypot-weak-password).
 The evidence package with samples lives there too, password-protected.
-The emulator source and the recovered function table are in this case folder; the full
-repository. The bot operator updated their build within a day of hitting
-my honeypot. The campaign is alive. I'm still watching.*
+The emulator source and the recovered function table are in this case folder.
+The payload server already serves a build different from the one my honeypot got.
+The campaign is alive. I'm still watching.*
