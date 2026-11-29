@@ -1,4 +1,4 @@
-# SOC Practice #06. Honeypot: what a bot does to a weak-password VPS (LIVE)
+# SOC Practice #06. Honeypot: what a bot does to a weak-password VPS
 
 > [!NOTE]
 > Educational project on a disposable VPS. The weak password is intentional:
@@ -7,11 +7,11 @@
 
 > [!IMPORTANT]
 > **Status: ✅ COMPLETE. Compromised 3 h 28 min after arming, evidence captured, VPS rebuilt.**
-> Two botnets within 18 seconds, full payload deployment captured command-by-command,
+> Two bots within 18 seconds (only one deployed a payload), full payload deployment captured command-by-command,
 > payload attributed to XorDDoS (corrected after initial misattribution; see 02).
 
 A $4/month VPS with `root` / `123` exposed to the internet, wired into my home
-SOC lab. When a bot brute-forces its way in, every command it runs lands in
+SOC lab. When a bot breaks in, every command it runs lands in
 Wazuh in near real time, and my phone buzzes.
 
 ## Why
@@ -48,7 +48,7 @@ Design decisions worth noting:
 - **Full host telemetry.** auditd logs every `execve` and watches
   `/etc/shadow`; the agent ships journald (sshd, PAM, systemd), dpkg.log,
   FIM on system paths, and inventory deltas. When a bot lands, the whole
-  kill chain is recorded: brute force → login → each command → payload
+  kill chain is recorded: dictionary run → login → each command → payload
   download → persistence.
 
 ## Detection engineering
@@ -74,11 +74,14 @@ Two Wazuh gotchas burned into this setup (kept here for anyone repeating it):
 
 ## What happens next
 
-1. ✅ First bot: **3 h 28 min** after arming (two botnets, 18 s apart)
+1. ✅ First bot: **3 h 28 min** after arming (two bots, 18 s apart — the
+   second deployed the payload; the first disconnected immediately and its
+   family is unknown)
 2. ✅ Full timeline captured from auditd + journald: [01-attack.md](01-attack.md)
 3. ✅ Payload identified: modern XorDDoS variant with an embedded modular Go stage
    (attribution corrected after peer review; initial Kinsing call was wrong)
-4. ✅ CPU rule stayed silent, which is correct: the miner never started (C2 dead)
+4. ✅ CPU rule stayed silent, which is correct: the implant stayed idle
+   (C2 unreachable during the short capture window)
 5. ✅ Lessons written, VPS rebuilt. Observation cut short on purpose:
    a live botnet node attacking third parties from my rented IP is where
    the fun ends and abuse complaints begin
