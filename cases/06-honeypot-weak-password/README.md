@@ -6,10 +6,9 @@
 > expendable environment. Nothing here touches production systems.
 
 > [!IMPORTANT]
-> **Status: 🔴 COMPROMISED — first bot arrived 3 h 28 min after arming.**
-> Two botnets within 18 seconds, full payload deployment captured command-by-command.
-> See [01-attack.md](01-attack.md) for the complete timeline and IOCs.
-> The box stays live for continued observation.
+> **Status: ✅ COMPLETE — compromised 3 h 28 min after arming, evidence captured, VPS rebuilt.**
+> Two botnets within 18 seconds, full payload deployment captured command-by-command,
+> payload attributed to the Kinsing/H2Miner cryptojacking botnet.
 
 A $4/month VPS with `root` / `123` exposed to the internet, wired into my home
 SOC lab. When a bot brute-forces its way in, every command it runs lands in
@@ -79,9 +78,10 @@ Two Wazuh gotchas burned into this setup (kept here for anyone repeating it):
 2. ✅ Full timeline captured from auditd + journald — [01-attack.md](01-attack.md)
 3. ✅ Payload identified: UPX-packed cryptomining botnet client (Kinsing-family
    pattern: kills Alibaba/Tencent cloud agents, renames wget/curl, rc.d persistence)
-4. ⏳ Rule 100301 (CPU) armed and waiting — the miner is dormant while its C2
-   (`185.100.84.54:1527`) is unreachable
-5. ⏳ Lessons file + VPS rebuild after the observation window
+4. ✅ CPU rule stayed silent — correct: the miner never started (C2 dead)
+5. ✅ Lessons written, VPS rebuilt — observation cut short on purpose:
+   a live botnet node attacking third parties from my rented IP is where
+   the fun ends and abuse complaints begin
 
 ## Files
 
@@ -91,7 +91,7 @@ Two Wazuh gotchas burned into this setup (kept here for anyone repeating it):
 | `01-attack.md` | ✅ the bot's timeline: 3 s deployment, cloud-agent kill list, turf war, IOCs |
 | `02-malware-analysis.md` | ✅ payload dissection + attribution: Kinsing/H2Miner cryptojacking botnet |
 | `EVIDENCE.md` + `case06-evidence.zip` | ✅ full evidence package (live samples, password `infected`) — for researchers |
-| `03-lessons.md` | *pending — numbers: time-to-compromise, commands observed, IOCs* |
+| `03-lessons.md` | ✅ the numbers, what worked, what I'd do differently, v2 plans |
 
 ---
 
