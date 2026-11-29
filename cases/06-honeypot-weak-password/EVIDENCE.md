@@ -1,7 +1,7 @@
 # Evidence package: Case 06 honeypot
 
 > [!WARNING]
-> `case06-evidence.zip` contains **live malware** (Kinsing/H2Miner implant
+> `case06-evidence.zip` contains **live malware** (XorDDoS implant
 > binaries). It is stored as a password-protected archive, the standard
 > industry practice for sharing samples.
 >
@@ -35,7 +35,7 @@ destroyed after capture.
 
 ## For researchers
 
-If you're tracking this Kinsing deployment wave and want the samples or the
+If you're tracking this XorDDoS deployment wave and want the samples or the
 raw logs, open an issue in this repository, happy to share. The C2s observed
 (`185.100.84.54:1527`, `141.98.10.189:1527`) were unreachable at capture time;
 if you see this implant calling home successfully anywhere, I'd genuinely like

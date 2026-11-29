@@ -67,5 +67,5 @@
 ## The one-sentence version for the interview
 
 "I put a weak-password VPS on the internet, it was compromised in 3.5 hours
-by two Kinsing botnets, my lab recorded every command they ran, and I
+by two XorDDoS botnets, my lab recorded every command they ran, and I
 published the timeline, the malware analysis and the samples."
