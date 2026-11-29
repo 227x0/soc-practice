@@ -90,6 +90,7 @@ Two Wazuh gotchas burned into this setup (kept here for anyone repeating it):
 | `README.md` | this page — concept, architecture, detection |
 | `01-attack.md` | ✅ the bot's timeline: 3 s deployment, cloud-agent kill list, turf war, IOCs |
 | `02-malware-analysis.md` | ✅ payload dissection + attribution: Kinsing/H2Miner cryptojacking botnet |
+| `EVIDENCE.md` + `case06-evidence.zip` | ✅ full evidence package (live samples, password `infected`) — for researchers |
 | `03-lessons.md` | *pending — numbers: time-to-compromise, commands observed, IOCs* |
 
 ---
